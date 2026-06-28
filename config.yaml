@@ -1,0 +1,8 @@
+theme: dark
+color_theme: blue
+database_path: C:\Users\vinay\Documents\GitHub\viyan-scraper\data\viyan_scraper.db
+log_level: INFO
+browser_headless: true
+browser_timeout_ms: 30000
+output_format: xlsx
+max_concurrent_jobs: 3
