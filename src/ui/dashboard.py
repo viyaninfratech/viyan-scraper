@@ -69,6 +69,7 @@ class DashboardView(ctk.CTkFrame):
             anchor="nw",
         )
         info_body.grid(row=1, column=0, sticky="nsew", padx=20, pady=(0, 20))
+       
 
     @staticmethod
     def _create_card(

@@ -102,13 +102,32 @@ class MainWindow:
     def _create_placeholder_view(self, key: str) -> ctk.CTkFrame:
         """Build a placeholder panel for future sprint features."""
         frame = ctk.CTkFrame(self._view_container, fg_color="transparent")
-        label = ctk.CTkLabel(
-            frame,
-            text=f"The {key.title()} module will be implemented in a future sprint.",
-            font=FONT_HEADING,
-            text_color=DARK_THEME.text_secondary,
-        )
-        label.pack(expand=True)
+
+        if key == "browser":
+            label = ctk.CTkLabel(
+                frame,
+                text="🌐 Browser",
+                font=FONT_HEADING,
+                text_color=DARK_THEME.text_primary,
+            )
+            label.pack(pady=20)
+
+            button = ctk.CTkButton(
+                frame,
+                text="Open Browser",
+                width=220,
+                command=lambda: self.statusbar.set_status("Browser button clicked"),
+            )
+            button.pack(pady=20)
+        else:
+            label = ctk.CTkLabel(
+                frame,
+                text=f"The {key.title()} module will be implemented in a future sprint.",
+                font=FONT_HEADING,
+                text_color=DARK_THEME.text_secondary,
+            )
+            label.pack(expand=True)
+
         return frame
 
     def _on_navigate(self, key: str) -> None:
